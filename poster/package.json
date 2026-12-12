@@ -1,0 +1,13 @@
+{
+  "name": "memory-geometry-poster",
+  "private": true,
+  "description": "PALM @ NeurIPS 2026 poster (61 x 85 cm) for The Geometry of Agent Memory",
+  "type": "module",
+  "dependencies": {
+    "@fontsource/stix-two-text": "^5.3.1",
+    "qrcode": "^1.5.4"
+  },
+  "scripts": {
+    "build": "node build_poster.mjs && node render.mjs"
+  }
+}

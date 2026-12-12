@@ -109,7 +109,7 @@ def main():
     files = []
     for path in ROOT.rglob("*"):
         relative = path.relative_to(ROOT)
-        if any(p in {".git", ".venv", "__pycache__", "outputs", "dist", ".pytest_cache"} for p in relative.parts):
+        if any(p in {".git", ".venv", "__pycache__", "outputs", "dist", ".pytest_cache", "node_modules"} for p in relative.parts):
             continue
         if path.is_symlink():
             failures.append(f"{relative}: symlink not permitted")
@@ -123,6 +123,7 @@ def main():
         allowed |= relative.as_posix() in {"site/atlas-preview.svg", "site/favicon.svg"}
         allowed |= relative.as_posix() == ".github/workflows/pages.yml"
         allowed |= relative.parts[0] == "docs" and path.suffix == ".md"
+        allowed |= relative.parts[0] == "poster" and len(relative.parts) == 2 and path.suffix in {".mjs", ".json", ".md", ".svg", ".path"}
         allowed |= relative.parts[0] == "data" and (path.suffix == ".csv" or relative.as_posix() in {"data/README.md", "data/manifest.json"})
         allowed |= relative.parts[0] == "paper" and path.suffix in {".tex", ".bbl", ".bib", ".sty", ".pdf"}
         if not allowed:
